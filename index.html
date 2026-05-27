@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>Age Calculator</title>
+  <meta name="theme-color" content="#6366f1"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Age Calc"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"/>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 36px 24px;
+      width: 100%;
+      max-width: 400px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .icon-ring {
+      font-size: 40px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 0 30px rgba(99,102,241,0.4);
+    }
+
+    h1 {
+      color: #f8fafc;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .label {
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin: 14px 0 6px;
+    }
+
+    input[type="text"] {
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #f1f5f9;
+      font-size: 16px;
+      width: 100%;
+      outline: none;
+      caret-color: #a5b4fc;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+    }
+
+    input[type="text"]::placeholder {
+      color: #475569;
+    }
+
+    .readonly-box {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #64748b;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-calc {
+      flex: 2;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+      transition: opacity 0.2s;
+    }
+
+    .btn-calc:active { opacity: 0.8; }
+
+    .btn-reset {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      color: #94a3b8;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-reset:active { opacity: 0.7; }
+
+    /* Result */
+    .result {
+      margin-top: 28px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      display: none;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+    }
+
+    .main-age {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .age-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: #a5b4fc;
+      line-height: 1;
+    }
+
+    .age-unit {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .age-sep {
+      color: #334155;
+      font-size: 22px;
+    }
+
+    .summary {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .summary strong { color: #a5b4fc; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-emoji { font-size: 20px; }
+
+    .stat-val {
+      color: #e2e8f0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Install banner */
+    #install-btn {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.4);
+      color: #a5b4fc;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="icon-ring">🎂</div>
+    <h1>Age Calculator</h1>
+    <p class="subtitle">Apni date of birth daakhil karein</p>
+  </div>
+
+  <label class="label">📅 Date of Birth</label>
+  <input type="text" id="dob" inputmode="numeric" autocomplete="off"
+         placeholder="DD-MM-YYYY  (maslan: 23-03-1980)" maxlength="10"/>
+
+  <label class="label">📆 Current Date (Auto)</label>
+  <div class="readonly-box" id="today-display"></div>
+
+  <p class="error" id="error-msg"></p>
+
+  <div class="btn-row">
+    <button class="btn-calc" onclick="calculate()">✅ Calculate Age</button>
+    <button class="btn-reset" onclick="reset()">🔄 Reset</button>
+  </div>
+
+  <button id="install-btn" onclick="installApp()">📲 Install App</button>
+
+  <div class="result" id="result">
+    <div class="main-age" id="main-age"></div>
+    <p class="summary" id="summary"></p>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+</div>
+
+<script>
+  // Show today's date
+  const today = new Date();
+  document.getElementById('today-display').textContent =
+    today.toLocaleDateString('en-PK', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Enter key support
+  document.getElementById('dob').addEventListener('keydown', e => {
+    if (e.key === 'Enter') calculate();
+  });
+
+  function parseDMY(str) {
+    const parts = str.trim().split('-');
+    if (parts.length !== 3) return null;
+    const [d, m, y] = parts.map(Number);
+    if (!d || !m || !y) return null;
+    if (m < 1 || m > 12) return null;
+    if (d < 1 || d > 31) return null;
+    if (y < 1900 || y > today.getFullYear()) return null;
+    const date = new Date(y, m - 1, d);
+    if (date.getMonth() !== m - 1) return null;
+    return date;
+  }
+
+  function calculate() {
+    const val = document.getElementById('dob').value;
+    const errEl = document.getElementById('error-msg');
+    const resultEl = document.getElementById('result');
+
+    if (!val.trim()) {
+      showError('Date of birth daakhil karein. Format: DD-MM-YYYY');
+      resultEl.classList.remove('show');
+      return;
+    }
+    const birth = parseDMY(val);
+    if (!birth) {
+      showError('❌ Galat format! Sahi tarika: DD-MM-YYYY  (maslan: 23-03-1980)');
+      resultEl.classList.remove('show');
+      return;
+    }
+    if (birth >= today) {
+      showError('❌ Date of birth future mein nahi ho sakti.');
+      resultEl.classList.remove('show');
+      return;
+    }
+
+    errEl.style.display = 'none';
+    const r = calcAge(birth);
+    renderResult(r);
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-msg');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function calcAge(birth) {
+    const now = new Date();
+    let years = now.getFullYear() - birth.getFullYear();
+    let months = now.getMonth() - birth.getMonth();
+    let days = now.getDate() - birth.getDate();
+
+    if (days < 0) {
+      months--;
+      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+    if (months < 0) { years--; months += 12; }
+
+    const diffMs = now - birth;
+    const totalDays = Math.floor(diffMs / 86400000);
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalMonths = years * 12 + months;
+    const totalHours = Math.floor(diffMs / 3600000);
+
+    return { years, months, days, totalDays, totalWeeks, totalMonths, totalHours };
+  }
+
+  function renderResult(r) {
+    document.getElementById('main-age').innerHTML = `
+      <span class="age-num">${r.years}</span><span class="age-unit">Years</span>
+      <span class="age-sep">·</span>
+      <span class="age-num">${r.months}</span><span class="age-unit">Months</span>
+      <span class="age-sep">·</span>
+      <span class="age-num">${r.days}</span><span class="age-unit">Days</span>
+    `;
+    document.getElementById('summary').innerHTML =
+      `Aap ki umar hai: <strong>${r.years} saal, ${r.months} mahine aur ${r.days} din</strong>`;
+
+    document.getElementById('stats-grid').innerHTML = `
+      ${statBox('📅', 'Total Days', r.totalDays.toLocaleString())}
+      ${statBox('📆', 'Total Weeks', r.totalWeeks.toLocaleString())}
+      ${statBox('🗓️', 'Total Months', r.totalMonths.toLocaleString())}
+      ${statBox('⏰', 'Total Hours', r.totalHours.toLocaleString())}
+    `;
+
+    const el = document.getElementById('result');
+    el.style.display = 'block';
+    requestAnimationFrame(() => el.classList.add('show'));
+  }
+
+  function statBox(emoji, label, value) {
+    return `<div class="stat-box">
+      <span class="stat-emoji">${emoji}</span>
+      <span class="stat-val">${value}</span>
+      <span class="stat-label">${label}</span>
+    </div>`;
+  }
+
+  function reset() {
+    document.getElementById('dob').value = '';
+    document.getElementById('error-msg').style.display = 'none';
+    const r = document.getElementById('result');
+    r.classList.remove('show');
+    setTimeout(() => r.style.display = 'none', 400);
+  }
+
+  // PWA Install
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('install-btn').style.display = 'block';
+  });
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('install-btn').style.display = 'none';
+      });
+    }
+  }
+
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>

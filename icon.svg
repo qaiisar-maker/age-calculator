@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a5b4fc"/>
+      <stop offset="100%" style="stop-color:#c4b5fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+
+  <!-- Glow circle behind cake -->
+  <circle cx="256" cy="290" r="160" fill="#6366f1" opacity="0.15"/>
+
+  <!-- Cake bottom layer -->
+  <rect x="100" y="310" width="312" height="110" rx="18" fill="url(#cake)"/>
+
+  <!-- Cake top layer -->
+  <rect x="140" y="230" width="232" height="95" rx="14" fill="url(#top)"/>
+
+  <!-- Frosting wavy on top layer -->
+  <path d="M140,245 Q165,225 190,245 Q215,265 240,245 Q265,225 290,245 Q315,265 340,245 Q355,235 372,245 L372,260 L140,260 Z" fill="white" opacity="0.3"/>
+
+  <!-- Frosting on bottom layer -->
+  <path d="M100,325 Q125,305 150,325 Q175,345 200,325 Q225,305 250,325 Q275,345 300,325 Q325,305 350,325 Q375,345 400,325 Q410,318 412,325 L412,342 L100,342 Z" fill="white" opacity="0.25"/>
+
+  <!-- Candle 1 -->
+  <rect x="196" y="175" width="22" height="60" rx="6" fill="#fbbf24"/>
+  <ellipse cx="207" cy="175" rx="11" ry="6" fill="#fcd34d"/>
+  <!-- Flame 1 -->
+  <ellipse cx="207" cy="158" rx="9" ry="14" fill="#f97316" opacity="0.9"/>
+  <ellipse cx="207" cy="162" rx="5" ry="8" fill="#fef08a"/>
+
+  <!-- Candle 2 -->
+  <rect x="245" y="165" width="22" height="70" rx="6" fill="#f472b6"/>
+  <ellipse cx="256" cy="165" rx="11" ry="6" fill="#fb7185"/>
+  <!-- Flame 2 -->
+  <ellipse cx="256" cy="147" rx="9" ry="15" fill="#f97316" opacity="0.9"/>
+  <ellipse cx="256" cy="151" rx="5" ry="9" fill="#fef08a"/>
+
+  <!-- Candle 3 -->
+  <rect x="294" y="178" width="22" height="57" rx="6" fill="#34d399"/>
+  <ellipse cx="305" cy="178" rx="11" ry="6" fill="#6ee7b7"/>
+  <!-- Flame 3 -->
+  <ellipse cx="305" cy="161" rx="9" ry="14" fill="#f97316" opacity="0.9"/>
+  <ellipse cx="305" cy="165" rx="5" ry="8" fill="#fef08a"/>
+
+  <!-- Dots decoration on bottom cake -->
+  <circle cx="150" cy="375" r="8" fill="white" opacity="0.3"/>
+  <circle cx="200" cy="365" r="6" fill="#fbbf24" opacity="0.6"/>
+  <circle cx="256" cy="378" r="9" fill="white" opacity="0.25"/>
+  <circle cx="312" cy="363" r="7" fill="#f472b6" opacity="0.5"/>
+  <circle cx="362" cy="375" r="8" fill="white" opacity="0.3"/>
+
+  <!-- Stars sparkles -->
+  <text x="95" y="195" font-size="28" fill="#fbbf24" opacity="0.7">✦</text>
+  <text x="385" y="215" font-size="22" fill="#a5b4fc" opacity="0.6">✦</text>
+  <text x="120" y="155" font-size="16" fill="#f472b6" opacity="0.5">✦</text>
+  <text x="375" y="165" font-size="18" fill="#fbbf24" opacity="0.5">✦</text>
+</svg>
